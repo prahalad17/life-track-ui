@@ -1,0 +1,31 @@
+<section class="page-heading">
+  <div><p class="eyebrow">GOAL MANAGEMENT · GOALS</p><h1>Make room for what matters.</h1><p class="subheading">Keep your goals clear, review progress, and adjust the plan as life changes.</p></div>
+  <button class="primary-action" type="button" (click)="openCreate()">＋ Create a goal</button>
+</section>
+
+<section class="goal-list-toolbar"><div><h2>Your goals</h2><p>{{ rows.length }} goals · activities can connect to a goal or stand on their own</p></div><label class="search-box"><span aria-hidden="true">⌕</span><input [(ngModel)]="query" name="goalSearch" placeholder="Search goals" /></label></section>
+
+<section class="goal-card-grid">
+  @for (goal of rows; track goal.id) {
+    <article class="goal-card">
+      <div class="goal-card-top"><span class="goal-mark">◎</span><button class="more-button" type="button" (click)="openDetails(goal)" aria-label="View goal details">···</button></div>
+      <button class="goal-title-button" type="button" (click)="openDetails(goal)">{{ goal.name }}</button>
+      <p class="goal-description">{{ goal.description || 'Add a description to give this goal more context.' }}</p>
+      <div class="goal-card-progress"><div class="progress-label"><span>Progress</span><strong>{{ goal.progress }}%</strong></div><div class="goal-progress-bar"><span [style.width.%]="goal.progress"></span></div></div>
+      <div class="goal-card-meta"><span>Target {{ goal.targetDate | date:'MMM d, y' }}</span><span>{{ linkedActivityCount(goal) }} linked {{ linkedActivityCount(goal) === 1 ? 'plan' : 'plans' }}</span></div>
+      <div class="goal-card-actions"><button type="button" (click)="openDetails(goal)">Details</button><button type="button" (click)="openEdit(goal)">Edit</button><button type="button" (click)="openReplan(goal)">Replan</button><button class="danger-action" type="button" (click)="remove(goal)">Delete</button></div>
+    </article>
+  }
+  @if (!rows.length) { <div class="management-card empty-goals"><div class="empty-state"><span>◎</span><strong>No goals match this search</strong><p>Try another search or create a goal to get started.</p></div></div> }
+</section>
+<div class="table-footnote goals-footnote"><span class="prototype-dot"></span> Sample data · Changes stay in this browser session.</div>
+
+@if (showForm) {
+  <div class="panel-backdrop" (click)="closePanel()"><section class="record-panel" role="dialog" aria-modal="true" [attr.aria-label]="formTitle" (click)="$event.stopPropagation()"><div class="panel-heading"><div><p class="eyebrow">GOAL</p><h2>{{ formTitle }}</h2></div><button class="close-button" type="button" (click)="closePanel()" aria-label="Close">×</button></div>
+    <form (ngSubmit)="save()"><label class="field-label">Goal name<input [(ngModel)]="draft.name" name="name" required placeholder="What do you want to achieve?" /></label><label class="field-label">Description <span class="optional">Optional</span><textarea [(ngModel)]="draft.description" name="description" rows="3" placeholder="Add context that will help you stay connected to this goal"></textarea></label><div class="form-row"><label class="field-label">Target date<input [(ngModel)]="draft.targetDate" name="targetDate" type="date" required /></label><label class="field-label">Progress <span class="optional">Prototype value</span><input [(ngModel)]="draft.progress" name="progress" type="number" min="0" max="100" /></label></div><div class="form-actions"><button class="secondary-action" type="button" (click)="closePanel()">Cancel</button><button class="primary-action" type="submit">{{ formMode === 'create' ? 'Create goal' : formMode === 'replan' ? 'Save new target' : 'Save changes' }}</button></div></form>
+  </section></div>
+}
+
+@if (selected; as goal) {
+  <div class="panel-backdrop" (click)="closePanel()"><section class="record-panel details-panel" role="dialog" aria-modal="true" aria-label="Goal details" (click)="$event.stopPropagation()"><div class="panel-heading"><div><p class="eyebrow">GOAL DETAILS</p><h2>{{ goal.name }}</h2></div><button class="close-button" type="button" (click)="closePanel()" aria-label="Close">×</button></div><p class="detail-description">{{ goal.description || 'No description added.' }}</p><div class="goal-detail-progress"><div class="progress-label"><span>Progress</span><strong>{{ goal.progress }}%</strong></div><div class="goal-progress-bar"><span [style.width.%]="goal.progress"></span></div></div><dl class="detail-list"><div><dt>Target date</dt><dd>{{ goal.targetDate | date:'EEEE, MMMM d, y' }}</dd></div><div><dt>Linked action plans</dt><dd>{{ linkedActivityCount(goal) }}</dd></div></dl><div class="form-actions"><button class="secondary-action" type="button" (click)="openReplan(goal)">Replan</button><button class="primary-action" type="button" (click)="openEdit(goal)">Edit goal</button></div></section></div>
+}

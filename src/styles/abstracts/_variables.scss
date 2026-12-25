@@ -1,0 +1,38 @@
+/* ===== COLOR SYSTEM ===== */
+
+:root {
+  /* Brand */
+  --color-primary: #317E68;
+  --color-primary-hover: #286D59;
+  --color-primary-soft: #E8F3EC;
+
+  /* Neutrals */
+  --color-bg: #F4F7F6;
+  --color-surface: #FFFFFF;
+  --color-surface-alt: #F2F6F4;
+  --color-border: #E2E9E7;
+
+  --color-text-primary: #243443;
+  --color-text-secondary: #62717B;
+  --color-text-muted: #96A2A7;
+
+  /* Semantic */
+  --color-success: #4C9A7A;
+  --color-warning: #D5A34C;
+  --color-error: #B95E50;
+  --color-info: #4E819D;
+
+  /* Radius */
+  --radius-sm: 10px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+
+  /* Shadows */
+  --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 10px 25px rgba(15, 23, 42, 0.06);
+  --shadow-lg: 0 20px 40px rgba(15, 23, 42, 0.08);
+
+  /* Transition */
+  --transition-fast: 0.2s ease;
+}

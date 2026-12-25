@@ -1,0 +1,40 @@
+<section class="page-heading">
+  <div><p class="eyebrow">EXECUTION MANAGEMENT</p><h1>Make the plan feel doable.</h1><p class="subheading">A practical view of what you planned, what you completed, and what comes next.</p></div>
+  <a class="primary-action" routerLink="/execution/plans">＋ Plan an activity</a>
+</section>
+
+<section class="metric-grid">
+  <article class="metric-card"><span class="metric-icon green">✓</span><div><small>COMPLETED THIS WEEK</small><strong>{{ completed }}</strong><em>of {{ weekPlans.length }} planned activities</em></div></article>
+  <article class="metric-card"><span class="metric-icon blue">↗</span><div><small>WEEKLY COMPLETION</small><strong>{{ completionRate }}<i>%</i></strong><em>room to build on this week</em></div></article>
+  <article class="metric-card"><span class="metric-icon amber">○</span><div><small>UPCOMING ACTIVITIES</small><strong>{{ pending }}</strong><em>across your schedule</em></div></article>
+  <article class="metric-card"><span class="metric-icon rose">↺</span><div><small>MISSED THIS WEEK</small><strong>{{ missed }}</strong><em>useful context for replanning</em></div></article>
+</section>
+
+<article class="surface ems-trend-panel">
+  <div class="section-heading"><div><p class="eyebrow">LAST 7 DAYS</p><h2>Execution rhythm</h2></div><span class="trend-caption">Completed activities against each day’s plan</span></div>
+  <div class="ems-trend-chart" role="img" aria-label="Completed activities across the last seven days">
+    @for (day of weekDays; track day.date) {
+      <div class="ems-trend-day"><div class="ems-trend-track"><span [style.height.%]="day.height" [class.current-day]="day.date === today"></span></div><small>{{ day.label }}</small><em>{{ day.completed }}/{{ day.planned }}</em></div>
+    }
+  </div>
+</article>
+
+<section class="workspace-grid">
+  <article class="surface workspace-panel">
+    <div class="section-heading"><div><p class="eyebrow">LOOK AHEAD</p><h2>Upcoming workload</h2></div><a routerLink="/execution/plans">All action plans →</a></div>
+    @for (plan of upcoming; track plan.id) {
+      <div class="workspace-row"><div class="calendar-date"><strong>{{ plan.date | date:'d' }}</strong><small>{{ plan.date | date:'MMM' }}</small></div><div class="row-copy"><strong>{{ plan.name }}</strong><small>{{ goalName(plan.goalId) || 'Independent activity' }}</small></div><span class="status-chip pending">Planned</span></div>
+    }
+    @if (!upcoming.length) { <p class="empty-note">No upcoming plans yet. Add the next activity when you’re ready.</p> }
+  </article>
+
+  <article class="surface workspace-panel">
+    <div class="section-heading"><div><p class="eyebrow">RECENTLY RECORDED</p><h2>Execution history</h2></div><a routerLink="/execution/entries">All entries →</a></div>
+    @for (entry of recentEntries; track entry.id) {
+      <div class="workspace-row compact-row"><span class="entry-check">✓</span><div class="row-copy"><strong>{{ entry.name }}</strong><small>{{ entry.date | date:'EEE, MMM d' }} · {{ goalName(entry.goalId) || 'Independent activity' }}</small></div></div>
+    }
+    @if (!recentEntries.length) { <p class="empty-note">Your execution records will appear here as you complete activities.</p> }
+  </article>
+</section>
+
+<section class="workspace-callout"><span>↗</span><div><strong>Use the numbers to learn, not to judge.</strong><p>Missed activities can help you make a better plan for the next attempt.</p></div><a routerLink="/execution/plans">Review plans →</a></section>

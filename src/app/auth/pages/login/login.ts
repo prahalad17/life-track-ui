@@ -1,0 +1,80 @@
+import { ChangeDetectorRef, Component } from '@angular/core';
+import { FormBuilder, Validators, ReactiveFormsModule, FormGroup } from '@angular/forms';
+import { Router } from '@angular/router';
+
+import { AuthService } from '../../services/auth.service';
+import { CommonModule } from '@angular/common';
+import { AuthStateService } from '../../services/auth-state.service';
+import { AuthUser } from '../../models/auth-user';
+import { RouterLink } from '@angular/router';
+
+@Component({
+  standalone: true,
+  selector: 'app-login',
+  imports: [ReactiveFormsModule, CommonModule, RouterLink],
+  templateUrl: './login.html',
+  styleUrls: ['./login.scss']
+})
+export class LoginComponent {
+
+  loginForm: FormGroup;
+  submitted = false;
+  loading = false;
+  successMessage = '';
+  errorMessage = '';
+
+  constructor(
+    private fb: FormBuilder,
+    private authService: AuthService,
+    private authState: AuthStateService,
+    private router: Router,
+    private cdr : ChangeDetectorRef
+  ) {
+    this.loginForm = this.fb.group({
+      email: ['', [Validators.required, Validators.email]],
+      password: ['', Validators.required]
+    });
+  }
+
+  onSubmit(): void {
+
+    if (this.loginForm.invalid) {
+      this.loginForm.markAllAsTouched();
+      return;
+    }
+
+    const { email, password } = this.loginForm.value;
+     const credentials = this.loginForm.value;
+
+    this.authService.login(credentials).subscribe({
+     next: user => {
+
+
+    //  ✅ store auth state (in memory)
+        this.authState.setAccessToken(user.accessToken);
+
+         const { accessToken, name, userRole } = user;
+
+          const authUser: AuthUser= {accessToken, name, userRole };
+
+        this.authState.setUser(authUser);
+
+
+        this.router.navigate(['/dashboard']);
+
+        this.loading = false;
+    },
+    error: err => {
+      console.log(err)
+       this.errorMessage = err.message || 'Login failed';
+       this.loading = false;
+      this.cdr.detectChanges()
+    }
+  });
+  }
+
+  enterPrototype(): void {
+    this.authState.enterPrototypeSession();
+    this.router.navigate(['/dashboard']);
+  }
+}

@@ -1,0 +1,25 @@
+<section class="page-heading">
+  <div><p class="eyebrow">GOAL MANAGEMENT</p><h1>Keep the bigger picture close.</h1><p class="subheading">See what you’re working towards and where a little attention could help.</p></div>
+  <a class="primary-action" routerLink="/goals/list">＋ Create a goal</a>
+</section>
+
+<section class="goal-summary-grid">
+  <article class="goal-summary-card featured-summary"><div class="summary-top"><span class="summary-icon">◎</span><small>OVERALL PROGRESS</small></div><strong>{{ averageProgress }}<i>%</i></strong><p>Across {{ goals.length }} goals in your workspace</p><div class="summary-track"><span [style.width.%]="averageProgress"></span></div></article>
+  <article class="goal-summary-card"><span class="summary-icon calm">◌</span><small>IN PROGRESS</small><strong>{{ activeGoals }}</strong><p>Each one moves at its own pace.</p></article>
+  <article class="goal-summary-card"><span class="summary-icon warm">✧</span><small>COMPLETED</small><strong>{{ completedGoals }}</strong><p>Milestones worth remembering.</p></article>
+  <article class="goal-summary-card"><span class="summary-icon blue">◷</span><small>APPROACHING TARGET</small><strong>{{ approachingGoals.length }}</strong><p>Targets within the next 30 days.</p></article>
+</section>
+
+<section class="surface goals-overview">
+  <div class="section-heading"><div><p class="eyebrow">YOUR DIRECTION</p><h2>Goals in progress</h2></div><a routerLink="/goals/list">Manage goals →</a></div>
+  @for (goal of goals; track goal.id) {
+    <div class="goal-progress-row">
+      <div class="goal-progress-copy"><strong>{{ goal.name }}</strong><small>Target {{ goal.targetDate | date:'MMM d, y' }}</small></div>
+      <div class="goal-progress-bar"><span [style.width.%]="goal.progress"></span></div>
+      <strong class="progress-value">{{ goal.progress }}%</strong>
+    </div>
+  }
+  @if (!goals.length) { <p class="empty-note">Your goals will appear here. Create one to give your next activities more context.</p> }
+</section>
+
+<section class="goal-focus-note"><span>✦</span><div><strong>Daily effort can stay independent.</strong><p>Activities may connect to a goal, but every activity does not need one.</p></div></section>

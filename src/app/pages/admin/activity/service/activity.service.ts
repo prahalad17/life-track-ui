@@ -1,0 +1,43 @@
+import { Injectable } from "@angular/core";
+import { HttpClient } from '@angular/common/http';
+
+import {map, Observable } from 'rxjs';
+import { Activity } from "../models/activity.model";
+import { ApiResponse } from "../../../../shared/models/api/api-response.model";
+import { CreateActivityRequest } from "../models/create-activity-request";
+import { UpdateActivityRequest } from "../models/update-activity-request";
+
+@Injectable({
+    providedIn:'root'
+})
+export class ActivityService{
+
+     private BASE_URL = 'http://localhost:8080/api/v1/activity-template';
+
+     constructor(private http: HttpClient) {}
+
+     getAll(): Observable<Activity[]> {
+         return this.http
+           .get<Activity[]>(this.BASE_URL)
+           
+       }
+
+     createActivity(activity: CreateActivityRequest): Observable<Activity> {
+        return this.http.post<Activity>(this.BASE_URL, activity)
+              
+     }
+
+     updateActivity(activity: UpdateActivityRequest): Observable<Activity> {
+         return this.http.put<Activity>(
+           `${this.BASE_URL}`,
+           activity
+         );
+       }
+     
+       deleteActivity(id: number): Observable<void> {
+         return this.http.delete<ApiResponse<void>>(
+           `${this.BASE_URL}/${id}`
+         ).pipe(map(() => void 0));
+       }
+
+}

@@ -1,0 +1,85 @@
+<div class="sidebar">
+
+  <!-- HEADER -->
+  <div class="sidebar-header">
+
+    <div class="brand">
+      <span class="brand-logo">✳</span>
+
+      @if (!collapsed) {
+        <span class="brand-name">
+          LifeTrack
+        </span>
+      }
+    </div>
+
+    <button
+      class="collapse-btn"
+      (click)="toggleSidebar.emit()"
+      aria-label="Toggle sidebar"
+    >
+      <span
+        class="collapse-icon"
+        [class.rotated]="collapsed"
+      >
+        ‹
+      </span>
+    </button>
+
+  </div>
+
+  <!-- MENU -->
+  <ul class="sidebar-menu">
+
+    @for (item of menu; track item.label) {
+
+      <li>
+
+        <a
+          class="sidebar-link"
+          [routerLink]="item.route || null"
+          [class.active]=" isActive(item.route) ||isParentActive(item)"
+        >
+
+          <span class="icon">
+            {{ item.icon }}
+          </span>
+
+          @if (!collapsed) {
+            <span class="label">
+              {{ item.label }}
+            </span>
+          }
+
+        </a>
+
+        @if (
+          !collapsed &&
+          item.children?.length &&
+          expandedItem === item.label
+        ) {
+
+          <ul class="submenu">
+
+            @for (child of item.children; track child.label) {
+              <li>
+                <a
+                  [routerLink]="child.route"
+                  [class.sub-active]="isActive(child.route)"
+                >
+                  {{ child.label }}
+                </a>
+              </li>
+            }
+
+          </ul>
+
+        }
+
+      </li>
+
+    }
+
+  </ul>
+
+</div>

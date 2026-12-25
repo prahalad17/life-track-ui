@@ -1,0 +1,45 @@
+<section class="page-heading">
+  <div><p class="eyebrow">EXECUTION MANAGEMENT · ACTION PLANS</p><h1>Plan the next action.</h1><p class="subheading">Keep planned activities clear, manageable, and connected to a goal when useful.</p></div>
+  <button class="primary-action" type="button" (click)="openCreate()">＋ Plan an activity</button>
+</section>
+
+<section class="management-card">
+  <div class="list-toolbar">
+    <div><h2>Action plans</h2><p>{{ rows.length }} plans in this view</p></div>
+    <div class="list-controls"><label class="search-box"><span aria-hidden="true">⌕</span><input [(ngModel)]="query" name="planSearch" placeholder="Search plans or goals" /></label><select [(ngModel)]="statusFilter" name="planStatus" aria-label="Filter action plans by status"><option>All statuses</option><option>Pending</option><option>Completed</option><option>Missed</option><option>Cancelled</option></select></div>
+  </div>
+
+  <div class="table-scroll"><table class="records-table"><thead><tr><th>ACTIVITY</th><th>ASSOCIATED GOAL</th><th>DATE</th><th>STATUS</th><th class="actions-heading">ACTIONS</th></tr></thead><tbody>
+    @for (plan of rows; track plan.id) {
+      <tr><td><button class="record-link" type="button" (click)="openDetails(plan)">{{ plan.name }}</button><small class="table-note">{{ plan.notes || 'No notes' }}</small></td><td>{{ goalName(plan) || '—' }}</td><td>{{ plan.date | date:'MMM d, y' }}</td><td><span class="status-badge" [class]="'status-badge ' + plan.status.toLowerCase()">{{ plan.status }}</span></td><td><div class="row-actions"><button type="button" (click)="openDetails(plan)">View</button><button type="button" (click)="openEdit(plan)">Edit</button><button type="button" (click)="openReplan(plan)">Replan</button><button class="danger-action" type="button" (click)="remove(plan)">Delete</button></div></td></tr>
+    }
+    @if (!rows.length) { <tr><td colspan="5"><div class="empty-state"><span>◌</span><strong>No matching action plans</strong><p>Change the search or create a plan to get started.</p></div></td></tr> }
+  </tbody></table></div>
+  <div class="table-footnote"><span class="prototype-dot"></span> Sample data · Changes stay in this browser session.</div>
+</section>
+
+@if (showForm) {
+  <div class="panel-backdrop" (click)="closePanel()" (keydown.escape)="closePanel()">
+    <section class="record-panel" role="dialog" aria-modal="true" [attr.aria-label]="formTitle" (click)="$event.stopPropagation()">
+      <div class="panel-heading"><div><p class="eyebrow">ACTION PLAN</p><h2>{{ formTitle }}</h2></div><button class="close-button" type="button" (click)="closePanel()" aria-label="Close">×</button></div>
+      <form (ngSubmit)="save()">
+        <label class="field-label">Activity name<input [(ngModel)]="draft.name" name="name" required placeholder="e.g. Strength session" /></label>
+        <div class="form-row"><label class="field-label">Planned date<input [(ngModel)]="draft.date" name="date" type="date" required /></label><label class="field-label">Status<select [(ngModel)]="draft.status" name="status"><option>Pending</option><option>Completed</option><option>Missed</option><option>Cancelled</option></select></label></div>
+        <label class="field-label">Associated goal <span class="optional">Optional</span><select [(ngModel)]="draft.goalId" name="goalId"><option value="">No goal association</option>@for (goal of goals; track goal.id) { <option [value]="goal.id">{{ goal.name }}</option> }</select></label>
+        <label class="field-label">Notes <span class="optional">Optional</span><textarea [(ngModel)]="draft.notes" name="notes" rows="3" placeholder="A short note to help you follow through"></textarea></label>
+        <div class="form-actions"><button class="secondary-action" type="button" (click)="closePanel()">Cancel</button><button class="primary-action" type="submit">{{ formMode === 'create' ? 'Create plan' : formMode === 'replan' ? 'Save new plan' : 'Save changes' }}</button></div>
+      </form>
+    </section>
+  </div>
+}
+
+@if (selected; as plan) {
+  <div class="panel-backdrop" (click)="closePanel()">
+    <section class="record-panel details-panel" role="dialog" aria-modal="true" aria-label="Action plan details" (click)="$event.stopPropagation()">
+      <div class="panel-heading"><div><p class="eyebrow">ACTION PLAN DETAILS</p><h2>{{ plan.name }}</h2></div><button class="close-button" type="button" (click)="closePanel()" aria-label="Close">×</button></div>
+      <span class="status-badge" [class]="'status-badge ' + plan.status.toLowerCase()">{{ plan.status }}</span>
+      <dl class="detail-list"><div><dt>Planned date</dt><dd>{{ plan.date | date:'EEEE, MMMM d, y' }}</dd></div><div><dt>Associated goal</dt><dd>{{ goalName(plan) || 'Independent activity' }}</dd></div><div><dt>Notes</dt><dd>{{ plan.notes || 'No notes added.' }}</dd></div></dl>
+      <div class="form-actions"><button class="secondary-action" type="button" (click)="openReplan(plan)">Replan</button><button class="primary-action" type="button" (click)="openEdit(plan)">Edit plan</button></div>
+    </section>
+  </div>
+}

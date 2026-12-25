@@ -1,0 +1,109 @@
+<section class="page-heading dashboard-heading">
+  <div>
+    <p class="eyebrow">YOUR PERSONAL WORKSPACE</p>
+    <h1>Good day, {{ firstName }} <span aria-hidden="true">✦</span></h1>
+    <p class="subheading">A clear view of what you’re doing and where it’s taking you.</p>
+  </div>
+  <div class="date-chip"><span class="date-dot"></span>{{ today | date:'EEEE, MMMM d' }}</div>
+</section>
+
+<section class="motivation-card">
+  <div class="motivation-mark" aria-hidden="true">✳</div>
+  <div class="motivation-copy">
+    <span class="eyebrow">A NOTE FOR TODAY</span>
+    <p>{{ motivation }}</p>
+  </div>
+  <a routerLink="/goals" class="text-link">See your goals <span aria-hidden="true">↗</span></a>
+</section>
+
+<section class="dashboard-grid">
+  <article class="surface today-card">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">TODAY</p>
+        <h2>Today's execution</h2>
+      </div>
+      <span class="count-pill">{{ completedToday.length }} of {{ todayPlans.length }} done</span>
+    </div>
+    <div class="progress-track"><span [style.width.%]="todayPlans.length ? (completedToday.length / todayPlans.length) * 100 : 0"></span></div>
+
+    @if (pendingToday.length) {
+      <div class="activity-group">
+        <h3>UP NEXT <span>{{ pendingToday.length }}</span></h3>
+        @for (plan of pendingToday; track plan.id) {
+          <div class="activity-row pending-row">
+            <span class="activity-state pending-state" aria-hidden="true"></span>
+            <div class="activity-copy">
+              <strong>{{ plan.name }}</strong>
+              @if (goalName(plan); as goal) { <small>{{ goal }}</small> }
+              @else { <small>Independent activity</small> }
+            </div>
+            <button class="button button-small button-soft" type="button" (click)="complete(plan)">Mark done</button>
+          </div>
+        }
+      </div>
+    }
+
+    @if (completedToday.length) {
+      <div class="activity-group completed-group">
+        <h3>COMPLETED <span>{{ completedToday.length }}</span></h3>
+        @for (plan of completedToday; track plan.id) {
+          <div class="activity-row completed-row">
+            <span class="activity-state completed-state" aria-hidden="true">✓</span>
+            <div class="activity-copy">
+              <strong>{{ plan.name }}</strong>
+              @if (goalName(plan); as goal) { <small>{{ goal }}</small> }
+              @else { <small>Independent activity</small> }
+            </div>
+            <span class="done-label">Done</span>
+          </div>
+        }
+      </div>
+    }
+
+    @if (!todayPlans.length) {
+      <div class="empty-state"><span>☼</span><strong>A little open space today</strong><p>Add an action plan when you’re ready.</p><a routerLink="/execution/plans">Plan an activity</a></div>
+    }
+
+    <a class="card-footer-link" routerLink="/execution/plans">Manage action plans <span aria-hidden="true">→</span></a>
+  </article>
+
+  <div class="right-column">
+    <article class="surface trend-card">
+      <div class="section-heading">
+        <div><p class="eyebrow">LAST 7 DAYS</p><h2>Showing up adds up</h2></div>
+        <div class="trend-stat"><strong>{{ weeklyCompletion }}%</strong><small>completed</small></div>
+      </div>
+      <div class="trend-chart" role="img" aria-label="Completed activities for the last seven days">
+        @for (day of weekDays; track day.date) {
+          <div class="trend-day">
+            <div class="bar-track"><span [style.height.%]="day.height" [class.today-bar]="day.date === today"></span></div>
+            <small>{{ day.label }}</small>
+            <span class="trend-count">{{ day.completed }}/{{ day.planned }}</span>
+          </div>
+        }
+      </div>
+      <div class="chart-legend"><span></span>Completed activities</div>
+    </article>
+
+    <article class="surface upcoming-card">
+      <div class="section-heading">
+        <div><p class="eyebrow">COMING UP</p><h2>Next on your schedule</h2></div>
+        <a routerLink="/execution/plans" class="icon-link" aria-label="View all action plans">↗</a>
+      </div>
+      @for (plan of upcoming; track plan.id) {
+        <div class="upcoming-row">
+          <div class="calendar-date"><strong>{{ plan.date | date:'d' }}</strong><small>{{ plan.date | date:'MMM' }}</small></div>
+          <div><strong>{{ plan.name }}</strong><small>{{ goalName(plan) || 'Independent activity' }}</small></div>
+        </div>
+      }
+      @if (!upcoming.length) { <p class="muted-note">Nothing scheduled yet. Keep some room for what matters.</p> }
+    </article>
+  </div>
+</section>
+
+<section class="highlight-strip">
+  <span class="highlight-icon" aria-hidden="true">✧</span>
+  <div><strong>{{ systemHighlight.title }}</strong><p>{{ systemHighlight.detail }}</p></div>
+  <a [routerLink]="systemHighlight.route">{{ systemHighlight.link }} <span aria-hidden="true">→</span></a>
+</section>

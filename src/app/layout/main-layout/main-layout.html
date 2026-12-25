@@ -1,0 +1,29 @@
+<div class="app-layout">
+
+  <!-- SIDEBAR -->
+  <aside
+    class="app-sidebar"
+    [class.collapsed]="isSidebarCollapsed"
+  >
+    <app-sidebar
+      [collapsed]="isSidebarCollapsed"
+      (toggleSidebar)="toggleSidebar()"
+    ></app-sidebar>
+  </aside>
+
+  <!-- MAIN AREA -->
+  <div class="app-main">
+
+    <!-- TOPBAR -->
+    <header class="app-topbar">
+      <app-header></app-header>
+    </header>
+
+    <!-- CONTENT -->
+    <main class="app-content">
+      <router-outlet></router-outlet>
+    </main>
+
+  </div>
+
+</div>

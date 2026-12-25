@@ -1,0 +1,27 @@
+<div class="topbar">
+
+  <div class="topbar-left">
+    <span class="workspace-label">LifeTrack workspace</span>
+    <span class="preview-badge"><span></span> UI PREVIEW · MOCK DATA</span>
+  </div>
+
+  <div class="topbar-right">
+
+    <div class="user-menu">
+      <div class="user-avatar">{{ userInitial }}</div>
+      <span class="user-name">
+        {{ userName }}
+      </span>
+
+      <button
+        class="btn btn-ghost logout-btn"
+        (click)="logout()"
+      >
+        Logout
+      </button>
+
+    </div>
+
+  </div>
+
+</div>

@@ -1,0 +1,26 @@
+<section class="page-heading">
+  <div><p class="eyebrow">EXECUTION MANAGEMENT · ACTION ENTRIES</p><h1>Keep a record of showing up.</h1><p class="subheading">Review actual execution and the notes that help you learn from it.</p></div>
+  <button class="primary-action" type="button" (click)="openCreate()">＋ Add execution entry</button>
+</section>
+
+<section class="management-card">
+  <div class="list-toolbar"><div><h2>Action entries</h2><p>{{ rows.length }} records · completed activities stay visible here</p></div><div class="list-controls"><label class="search-box"><span aria-hidden="true">⌕</span><input [(ngModel)]="query" name="entrySearch" placeholder="Search entries or goals" /></label></div></div>
+  <div class="table-scroll"><table class="records-table"><thead><tr><th>EXECUTION</th><th>ASSOCIATED GOAL</th><th>DATE</th><th>NOTES</th><th class="actions-heading">ACTIONS</th></tr></thead><tbody>
+    @for (entry of rows; track entry.id) {
+      <tr><td><button class="record-link" type="button" (click)="openDetails(entry)">{{ entry.name }}</button><small class="table-note">Execution record</small></td><td>{{ goalName(entry) || 'Independent activity' }}</td><td>{{ entry.date | date:'MMM d, y' }}</td><td class="notes-cell">{{ entry.notes || '—' }}</td><td><div class="row-actions"><button type="button" (click)="openDetails(entry)">View</button><button type="button" (click)="openEdit(entry)">Edit</button><button class="danger-action" type="button" (click)="remove(entry)">Delete</button></div></td></tr>
+    }
+    @if (!rows.length) { <tr><td colspan="5"><div class="empty-state"><span>✓</span><strong>No execution entries yet</strong><p>Completed activities and manually added records will appear here.</p></div></td></tr> }
+  </tbody></table></div>
+  <div class="table-footnote"><span class="prototype-dot"></span> Sample data · Changes stay in this browser session.</div>
+</section>
+
+@if (showForm) {
+  <div class="panel-backdrop" (click)="closePanel()"><section class="record-panel" role="dialog" aria-modal="true" aria-label="Action entry form" (click)="$event.stopPropagation()">
+    <div class="panel-heading"><div><p class="eyebrow">ACTION ENTRY</p><h2>{{ editingId ? 'Edit execution entry' : 'Record an activity' }}</h2></div><button class="close-button" type="button" (click)="closePanel()" aria-label="Close">×</button></div>
+    <form (ngSubmit)="save()"><label class="field-label">Activity<input [(ngModel)]="draft.name" name="name" required placeholder="What did you complete?" /></label><div class="form-row"><label class="field-label">Date<input [(ngModel)]="draft.date" name="date" type="date" required /></label><label class="field-label">Associated goal <span class="optional">Optional</span><select [(ngModel)]="draft.goalId" name="goalId"><option value="">No goal association</option>@for (goal of data.goals(); track goal.id) { <option [value]="goal.id">{{ goal.name }}</option> }</select></label></div><label class="field-label">Notes <span class="optional">Optional</span><textarea [(ngModel)]="draft.notes" name="notes" rows="4" placeholder="What went well, or what would you change next time?"></textarea></label><div class="form-actions"><button class="secondary-action" type="button" (click)="closePanel()">Cancel</button><button class="primary-action" type="submit">{{ editingId ? 'Save changes' : 'Add entry' }}</button></div></form>
+  </section></div>
+}
+
+@if (selected; as entry) {
+  <div class="panel-backdrop" (click)="closePanel()"><section class="record-panel details-panel" role="dialog" aria-modal="true" aria-label="Action entry details" (click)="$event.stopPropagation()"><div class="panel-heading"><div><p class="eyebrow">EXECUTION RECORD</p><h2>{{ entry.name }}</h2></div><button class="close-button" type="button" (click)="closePanel()" aria-label="Close">×</button></div><span class="status-badge completed">Completed</span><dl class="detail-list"><div><dt>Recorded date</dt><dd>{{ entry.date | date:'EEEE, MMMM d, y' }}</dd></div><div><dt>Associated goal</dt><dd>{{ goalName(entry) || 'Independent activity' }}</dd></div><div><dt>Notes</dt><dd>{{ entry.notes || 'No notes added.' }}</dd></div></dl><div class="form-actions"><button class="primary-action" type="button" (click)="openEdit(entry)">Edit entry</button></div></section></div>
+}

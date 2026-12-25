@@ -1,0 +1,205 @@
+/* ================================
+   TABLE WRAPPER
+================================ */
+
+.saas-table {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* ================================
+   HEADER
+================================ */
+
+.table-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.table-title h3 {
+  font-size: 18px;
+  margin: 0;
+}
+
+.table-count {
+  font-size: 13px;
+  color: var(--color-text-muted);
+  margin-left: 8px;
+}
+
+/* ================================
+   TABLE STRUCTURE
+================================ */
+
+.table-container {
+   flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Scroll area */
+.table-scroll {
+  max-height: 420px;   /* Adjust as needed */
+  overflow-y: auto;
+}
+
+/* Sticky header */
+thead th {
+  position: sticky;
+  top: 0;
+  background: var(--color-surface-alt);
+  z-index: 2;
+}
+
+/* Smooth scrollbar */
+.table-scroll::-webkit-scrollbar {
+  width: 8px;
+}
+
+.table-scroll::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 8px;
+}
+
+.table-scroll::-webkit-scrollbar-thumb:hover {
+  background: var(--color-primary-soft);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+thead {
+  background: var(--color-surface-alt);
+}
+
+th {
+  text-align: left;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--color-border);
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+td {
+  padding: 16px 20px;
+  font-size: 14px;
+  border-bottom: 1px solid var(--color-border-light);
+  color: var(--color-text-primary);
+}
+
+tbody tr {
+  transition: background 0.2s ease;
+}
+
+tbody tr:hover {
+  background: var(--color-primary-soft);
+}
+
+/* ================================
+   ACTIONS
+================================ */
+
+.actions-column {
+  width: 160px;
+}
+
+.actions-cell {
+  display: flex;
+  gap: 8px;
+}
+
+.table-action {
+  background: transparent;
+  border: none;
+  font-size: 13px;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: var(--transition-fast);
+  color: var(--color-primary);
+}
+
+.table-action:hover {
+  background: var(--color-primary-soft);
+}
+
+.table-action.danger {
+  color: var(--color-error);
+}
+
+.table-action.danger:hover {
+  background: rgba(220, 38, 38, 0.1);
+}
+
+/* ================================
+   EMPTY STATE
+================================ */
+
+.empty-state {
+  text-align: center;
+  padding: 40px;
+  color: var(--color-text-muted);
+  font-size: 14px;
+}
+
+/* ================================
+   PAGINATION
+================================ */
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  border-top: 1px solid var(--color-border);
+  background: var(--color-surface-alt);
+}
+
+.pagination-info {
+  font-size: 13px;
+  color: var(--color-text-secondary);
+}
+
+.pagination-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.page-size {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 6px 10px;
+  font-size: 13px;
+}
+
+.page-btn {
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.page-btn:hover:not(:disabled) {
+  background: var(--color-primary-soft);
+}
+
+.page-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
